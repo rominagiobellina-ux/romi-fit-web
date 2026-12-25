@@ -10,7 +10,9 @@ const pinta=()=>{document.querySelectorAll('#ejes button').forEach(b=>b.setAttri
   $('#pista').textContent=mal?EJ[id].bad.t:EJ[id].cues.slice(0,2).join('. ')+'.';sitio.classList.toggle('mal',mal);sitio.setAttribute('aria-label',`Figura 3D: ${EJ[id].n}, ${mal?'error común':'postura correcta'}`);
   if(E&&dentro){E.ejercicio(id,{mal});if(quieto.matches)E.clave()}};
 let dentro=false;
-const pon=v=>{if(!E)return;dentro=v;E.soltar();E.montar(v?sitio:caja,v?id:'goblet',{pausa:quieto.matches,...(v?{mal}:{})});if(quieto.matches)E.clave()};
+// Solo hay una figura viva; en el otro hueco queda una imagen fija
+const fija=(c,i)=>{c.style.background=i?`url(${E.foto(i,700,700)}) center/contain no-repeat ${getComputedStyle(c).backgroundColor}`:''};
+const pon=v=>{if(!E)return;dentro=v;E.soltar();fija(v?sitio:caja,'');fija(v?caja:sitio,v?'goblet':id);E.montar(v?sitio:caja,v?id:'goblet',{pausa:quieto.matches,...(v?{mal}:{})});if(quieto.matches)E.clave()};
 $('#ejes').innerHTML=ids.map(i=>`<button data-e="${i}">${EJ[i].n}</button>`).join('');
 $('#ejes').onclick=e=>{const b=e.target.closest('button');if(b){id=b.dataset.e;mal=false;pinta()}};
 $('.seg').onclick=e=>{const b=e.target.closest('button');if(b){mal=b.dataset.m=='1';pinta()}};
