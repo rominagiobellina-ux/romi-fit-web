@@ -1,0 +1,3 @@
+#acceso{position:fixed;inset:0;z-index:9;overflow-y:auto;background:var(--ho);display:grid;place-items:center;padding:24px 20px}
+#acceso .caja{width:100%;max-width:420px;display:grid;gap:14px}#acceso img{width:min(100%,38vh);height:auto;margin:auto}#acceso h1{font-size:44px}
+#acceso .btn.sec{box-shadow:inset 0 0 0 2px var(--ink)}#acceso a{color:inherit;font-weight:700}#acceso .nota{background:var(--bg)}
